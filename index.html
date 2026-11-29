@@ -40,6 +40,10 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #flowBar{display:inline-block;width:80px;height:12px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;text-shadow:none}
 #flowBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5a5f,#ffd400,#5fd35f,#3aa0ff,#a66bff);transition:width .15s}
 #soundBtn{position:fixed;right:14px;bottom:calc(var(--sb) + 12px);z-index:6;width:44px;height:44px;border-radius:50%;border:4px solid var(--ink);background:#fff;font-size:17px;box-shadow:0 4px 0 var(--ink)}
+#langBtn{display:none;position:fixed;left:14px;top:calc(var(--st) + 8px);z-index:6;width:40px;height:40px;border-radius:50%;border:4px solid var(--ink);background:#fff;box-shadow:0 4px 0 var(--ink);align-items:center;justify-content:center;font-size:18px;overflow:hidden}
+body.inMenu #langBtn{display:flex}
+#langBtn select{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px;cursor:pointer}
+#langSel2{background:#f3f6ff;border:3px solid var(--ink);border-radius:12px;padding:6px 8px;font:15px var(--fun);color:var(--ink)}
 body.inMenu #soundBtn{top:calc(var(--st) + 8px);bottom:auto;width:40px;height:40px;font-size:15px}
 #tutorial{position:fixed;left:0;right:0;bottom:30%;z-index:4;text-align:center;pointer-events:none;font:24px var(--fun);color:#fff;text-shadow:var(--o3)}
 #tutorial .hand{display:block;font-size:50px;text-shadow:none;animation:tap 1s ease-in-out infinite}
@@ -143,7 +147,8 @@ input#nick{width:150px;max-width:58%;background:#f3f6ff;border:3px solid var(--i
 .chip.gold{background:var(--yellow)}
 #overNews{font:700 12px/1.6 Arial,sans-serif;margin-bottom:12px}
 #overNews div{animation:fadeIn .4s}
-.overBtns3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.overBtns3{display:flex;gap:8px;margin-top:14px}
+.overBtns3>*{flex:1 1 0;min-width:0}
 .ghostBtn{border:4px solid var(--ink);border-radius:16px;background:#fff;padding:10px 6px;font:16px var(--fun);box-shadow:0 4px 0 var(--ink);color:var(--ink)}
 .ghostBtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 #challengeBtn{background:var(--pink);color:#fff;text-shadow:var(--o2)}
@@ -176,11 +181,12 @@ input#nick{width:150px;max-width:58%;background:#f3f6ff;border:3px solid var(--i
 <canvas id="game"></canvas>
 
 <div id="hud" hidden>
-  <div id="hudTop"><div class="hudLeft"><span id="hudStars">★ 0</span><div id="hudLives"></div></div><div><div id="score">0</div><div id="bestLine"><span id="bestLabel">REKORD</span> <span id="best">0</span></div></div><button id="pauseBtn" aria-label="Pauza">II</button></div>
+  <div id="hudTop"><div class="hudLeft"><span id="hudStars">★ 0</span><div id="hudLives"></div></div><div><div id="score">0</div><div id="bestLine"><span id="bestLabel" data-i18n="record">REKORD</span> <span id="best">0</span></div></div><button id="pauseBtn" aria-label="Pauza" data-i18n-aria="aPause">II</button></div>
   <div id="hudSub"><span id="hudWorld"></span><span id="flowBar"><i></i></span><span id="hudFlow"></span><span id="hudShield"></span></div>
 </div>
-<div id="tutorial" hidden><span class="hand">👆</span>KLEPNI KAMKOLIV<br><small>= PŘEVRÁTÍŠ GRAVITACI · MÁŠ 3 ŽIVOTY ♥</small></div>
-<button id="soundBtn" aria-label="Zvuk">♫</button>
+<div id="tutorial" hidden><span class="hand">👆</span><span data-i18n="tapAnywhere">KLEPNI KAMKOLIV</span><br><small data-i18n="tapHint">= PŘEVRÁTÍŠ GRAVITACI · MÁŠ 3 ŽIVOTY ♥</small></div>
+<button id="soundBtn" aria-label="Zvuk" data-i18n-aria="aSound">♫</button>
+<label id="langBtn" data-i18n-aria="aLang" aria-label="Jazyk"><span id="langCode">🇨🇿</span><select id="langSel"></select></label>
 
 <div id="menu">
  <div class="menuInner">
@@ -189,79 +195,80 @@ input#nick{width:150px;max-width:58%;background:#f3f6ff;border:3px solid var(--i
    <section id="homePage" class="page active">
      <div class="homeTop"><canvas id="heroCv"></canvas></div>
      <div class="logoBand"><h1 class="logo" aria-label="HOPSY!"><span>H</span><span>O</span><span>P</span><span>S</span><span>Y</span><span>!</span></h1></div>
-     <div class="tagline">JEDEN DOTYK. NEKONEČNÁ JÍZDA.</div>
+     <div class="tagline" data-i18n="tagline">JEDEN DOTYK. NEKONEČNÁ JÍZDA.</div>
      <div class="modeSwitch">
-       <button class="modeBtn" data-mode="challenge" id="chBtn" hidden><b>⚔️ <span id="chNick"></span> TĚ VYZÝVÁ</b><small id="chInfo"></small></button>
-       <button class="modeBtn active" data-mode="classic"><b>KLASIKA</b><small id="classicInfo">Rekord 0</small></button>
-       <button class="modeBtn" data-mode="daily"><b>⚡ DENNÍ VÝZVA</b><small id="dailyInfo">Stejná trať pro celý svět</small></button>
+       <button class="modeBtn" data-mode="challenge" id="chBtn" hidden><b>⚔️ <span id="chNick"></span> <span data-i18n="challengesYou">TĚ VYZÝVÁ</span></b><small id="chInfo"></small></button>
+       <button class="modeBtn active" data-mode="classic"><b data-i18n="classic">KLASIKA</b><small id="classicInfo">Rekord 0</small></button>
+       <button class="modeBtn" data-mode="daily"><b data-i18n="daily">⚡ DENNÍ VÝZVA</b><small id="dailyInfo"></small></button>
      </div>
      <div class="statRow">
-       <div class="stat"><small>HODNOST</small><strong id="homeRank">ROOKIE</strong></div>
-       <div class="stat"><small>MINCE</small><strong id="homeCoins">0 ✦</strong></div>
-       <div class="stat"><small>SÉRIE</small><strong id="homeStreak">0 🔥</strong></div>
+       <div class="stat"><small data-i18n="rank">HODNOST</small><strong id="homeRank">ROOKIE</strong></div>
+       <div class="stat"><small data-i18n="coins">MINCE</small><strong id="homeCoins">0 ✦</strong></div>
+       <div class="stat"><small data-i18n="streak">SÉRIE</small><strong id="homeStreak">0 🔥</strong></div>
      </div>
      <div id="homeMission"></div>
    </section>
 
    <section id="heroesPage" class="page">
-     <h2 class="pageTitle">Hrdinové</h2>
-     <p class="pageLead">Za každou hvězdu dostaneš minci. Odemkni si nové hrdiny.</p>
-     <div class="card" id="wallet">0 MINCÍ<small>Hvězdy = mince · mise dávají bonus</small></div>
+     <h2 class="pageTitle" data-i18n="heroesTitle">Hrdinové</h2>
+     <p class="pageLead" data-i18n="heroesLead"></p>
+     <div class="card" id="wallet"><span id="walletCoins">0</span><small data-i18n="walletHint"></small></div>
      <div id="skins"></div>
      <div id="skinMsg"></div>
    </section>
 
    <section id="boardPage" class="page">
-     <h2 class="pageTitle">Žebříček</h2>
-     <p class="pageLead">Denní výzva má pro všechny hráče na světě stejnou trať. Kdo dojede nejdál?</p>
+     <h2 class="pageTitle" data-i18n="boardTitle">Žebříček</h2>
+     <p class="pageLead" data-i18n="boardLead"></p>
      <div class="card">
-       <h3>TVŮJ PROFIL</h3>
-       <div class="row"><label for="nick">PŘEZDÍVKA</label><input id="nick" maxlength="16" autocomplete="off" spellcheck="false"></div>
+       <h3 data-i18n="profile">TVŮJ PROFIL</h3>
+       <div class="row"><label for="nick" data-i18n="nickname">PŘEZDÍVKA</label><input id="nick" maxlength="16" autocomplete="off" spellcheck="false"></div>
        <div class="row"><strong id="rankName" style="font:900 18px var(--heavy)">ROOKIE</strong><strong id="rankRp">0 RP</strong></div>
        <div class="bar"><i id="rankFill"></i></div>
        <div class="row"><small id="rankNext"></small></div>
-       <div class="row"><span>ODEHRÁNO <strong id="statRuns">0</strong></span><span>NEJVÍC PŘEKÁŽEK <strong id="statObs">0</strong></span></div>
+       <div class="row"><span><span data-i18n="played">ODEHRÁNO</span> <strong id="statRuns">0</strong></span><span><span data-i18n="mostObs">NEJVÍC PŘEKÁŽEK</span> <strong id="statObs">0</strong></span></div>
+       <div class="row"><label for="langSel2" data-i18n="language">JAZYK</label><select id="langSel2"></select></div>
      </div>
      <div class="card">
-       <div class="tabs"><button class="tab active" data-board="daily">⚡ DNES</button><button class="tab" data-board="classic">🏆 KLASIKA</button></div>
+       <div class="tabs"><button class="tab active" data-board="daily" data-i18n="tabToday">⚡ DNES</button><button class="tab" data-board="classic" data-i18n="tabClassic">🏆 KLASIKA</button></div>
        <ol class="board" id="boardList"></ol>
        <div class="boardNote" id="boardNote"></div>
      </div>
    </section>
 
    <section id="missionsPage" class="page">
-     <h2 class="pageTitle">Mise</h2>
-     <p class="pageLead">Splň mise a získej mince. Hotová mise se hned vymění za novou.</p>
-     <div class="card"><h3>AKTIVNÍ MISE</h3><div id="missionList"></div></div>
-     <div class="card"><h3>DENNÍ SÉRIE</h3><div class="row"><span>Hraj každý den a dostaneš víc mincí.</span><strong id="streakInfo">0 🔥</strong></div></div>
-     <div class="card"><h3>ÚSPĚCHY</h3><div class="badges" id="badgeList"></div></div>
+     <h2 class="pageTitle" data-i18n="missionsTitle">Mise</h2>
+     <p class="pageLead" data-i18n="missionsLead"></p>
+     <div class="card"><h3 data-i18n="activeMissions">AKTIVNÍ MISE</h3><div id="missionList"></div></div>
+     <div class="card"><h3 data-i18n="dailyStreak">DENNÍ SÉRIE</h3><div class="row"><span data-i18n="streakHint"></span><strong id="streakInfo">0 🔥</strong></div></div>
+     <div class="card"><h3 data-i18n="achievements">ÚSPĚCHY</h3><div class="badges" id="badgeList"></div></div>
    </section>
   </div>
-  <div class="dock"><button class="bigBtn" id="playBtn">HRÁT</button></div>
-  <nav aria-label="Hlavní nabídka">
-    <button class="navBtn active" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3V10Z"/></svg>DOMŮ</button>
-    <button class="navBtn" data-page="heroes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>HRDINOVÉ</button>
-    <button class="navBtn" data-page="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0V4ZM7 6H4v3a4 4 0 0 0 4 4m9-7h3v3a4 4 0 0 1-4 4M12 15v5m-4 0h8"/></svg>ŽEBŘÍČEK</button>
-    <button class="navBtn" data-page="missions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7.1 1-5.1 5 .9 7.1-6-3.3-6 3.3.9-7.1-5.1-5 7.1-1L12 2Z"/></svg>MISE</button>
+  <div class="dock"><button class="bigBtn" id="playBtn" data-i18n="play">HRÁT</button></div>
+  <nav aria-label="Hlavní nabídka" data-i18n-aria="aNav">
+    <button class="navBtn active" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3V10Z"/></svg><span data-i18n="navHome">DOMŮ</span></button>
+    <button class="navBtn" data-page="heroes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="navHeroes">HRDINOVÉ</span></button>
+    <button class="navBtn" data-page="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0V4ZM7 6H4v3a4 4 0 0 0 4 4m9-7h3v3a4 4 0 0 1-4 4M12 15v5m-4 0h8"/></svg><span data-i18n="navBoard">ŽEBŘÍČEK</span></button>
+    <button class="navBtn" data-page="missions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.4 7.1 1-5.1 5 .9 7.1-6-3.3-6 3.3.9-7.1-5.1-5 7.1-1L12 2Z"/></svg><span data-i18n="navMissions">MISE</span></button>
   </nav>
  </div>
 </div>
 
 <div id="over" hidden>
   <div class="overCard">
-    <div id="overTitle">KONEC JÍZDY</div>
+    <div id="overTitle"></div>
     <div id="overScore">0</div>
     <div id="overSub"></div>
     <div class="chips" id="overChips"></div>
     <div id="overNews"></div>
-    <button id="continueBtn" hidden>▶ POKRAČOVAT · 15 ✦<i></i></button>
-    <button id="continueAdBtn" hidden>▶ POKRAČOVAT ZA REKLAMU</button>
-    <button class="bigBtn" id="againBtn">ZNOVU ↻</button>
-    <div class="overBtns3"><button class="ghostBtn" id="challengeBtn">VYZVI</button><button class="ghostBtn" id="shareBtn">SDÍLET</button><button class="ghostBtn" id="menuBtn">MENU</button></div>
+    <button id="continueBtn" hidden><span data-i18n="contCoins">▶ POKRAČOVAT · 15 ✦</span><i></i></button>
+    <button id="continueAdBtn" hidden data-i18n="contAd">▶ POKRAČOVAT ZA REKLAMU</button>
+    <button class="bigBtn" id="againBtn" data-i18n="again">ZNOVU ↻</button>
+    <div class="overBtns3"><button class="ghostBtn" id="challengeBtn">VYZVI</button><button class="ghostBtn" id="shareBtn" data-i18n="shareBtn">SDÍLET</button><button class="ghostBtn" id="menuBtn" data-i18n="menu">MENU</button></div>
   </div>
 </div>
-<div id="pauseOv" hidden><b>PAUZA</b><div class="row2"><button class="ghostBtn" id="resumeBtn">▶ POKRAČOVAT</button><button class="ghostBtn" id="quitBtn">☰ MENU</button></div></div>
-<div id="modal" hidden><img id="modalImg" alt="Tvůj výsledek ve hře HOPSY!"><textarea id="modalText" readonly hidden></textarea><small id="modalHint"></small><div class="row2"><button class="ghostBtn" id="modalShare">📤 SDÍLET</button><button class="ghostBtn" id="modalClose">✕ ZAVŘÍT</button></div></div>
+<div id="pauseOv" hidden><b data-i18n="pause">PAUZA</b><div class="row2"><button class="ghostBtn" id="resumeBtn" data-i18n="resume">▶ POKRAČOVAT</button><button class="ghostBtn" id="quitBtn" data-i18n="menuBtn">☰ MENU</button></div></div>
+<div id="modal" hidden><img id="modalImg" alt="Tvůj výsledek ve hře HOPSY!" data-i18n-alt="aResult"><textarea id="modalText" readonly hidden></textarea><small id="modalHint"></small><div class="row2"><button class="ghostBtn" id="modalShare" data-i18n="share2">📤 SDÍLET</button><button class="ghostBtn" id="modalClose" data-i18n="close">✕ ZAVŘÍT</button></div></div>
 <div id="toast"></div>
 
 <script>
@@ -272,13 +279,47 @@ input#nick{width:150px;max-width:58%;background:#f3f6ff;border:3px solid var(--i
    ===================================================================== */
 const ONLINE={url:'',key:''};
 // Veřejná adresa hry pro odkazy s výzvou (když hra neběží na vlastní doméně, např. uvnitř Claude).
-const GAME_URL='https://claude.ai/artifact/Rsb7y7mLEUF21k6yL6w1z2';
+// Verze pro herní portály (CrazyGames, Poki): bez odkazů na jiné weby.
+const PORTAL=false;
+const GAME_URL='https://fkoudy.github.io/HOPSY/';
 
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const todayUTC=()=>new Date().toISOString().slice(0,10);
-const fmtDay=d=>{const [y,m,dd]=d.split('-');return (+dd)+'. '+(+m)+'.'};
+const fmtDay=d=>{const [y,m,dd]=d.split('-');if(LANG==='cs')return (+dd)+'. '+(+m)+'.';try{return new Date(Date.UTC(+y,+m-1,+dd,12)).toLocaleDateString(LANG,{day:'numeric',month:'short',timeZone:'UTC'})}catch(e){return (+dd)+'.'+(+m)+'.'}};
 const dayDiff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+
+/* ---------- jazyky / languages ---------- */
+const LANGS=[['cs','🇨🇿','Čeština'],['en','🇬🇧','English'],['de','🇩🇪','Deutsch'],['es','🇪🇸','Español']];
+const I18N={
+cs:{record:'REKORD',todayMax:'DNES MAX',rival:'SOUPEŘ',tapAnywhere:'KLEPNI KAMKOLIV',tapHint:'= PŘEVRÁTÍŠ GRAVITACI · MÁŠ 3 ŽIVOTY ♥',tagline:'JEDEN DOTYK. NEKONEČNÁ JÍZDA.',challengesYou:'TĚ VYZÝVÁ',classic:'KLASIKA',daily:'⚡ DENNÍ VÝZVA',dailyHud:'⚡ DENNÍ',sameTrack:'stejná trať pro všechny',todayN:'dnes {n}',bestN:'Rekord {n}',rank:'HODNOST',coins:'MINCE',streak:'SÉRIE',play:'HRÁT',navHome:'DOMŮ',navHeroes:'HRDINOVÉ',navBoard:'ŽEBŘÍČEK',navMissions:'MISE',heroesTitle:'Hrdinové',heroesLead:'Za každou hvězdu dostaneš minci. Odemkni si nové hrdiny.',coinsN:'{n} MINCÍ',walletHint:'Hvězdy = mince · mise dávají bonus',boardTitle:'Žebříček',boardLead:'Denní výzva má pro všechny hráče na světě stejnou trať. Kdo dojede nejdál?',profile:'TVŮJ PROFIL',nickname:'PŘEZDÍVKA',language:'JAZYK',played:'ODEHRÁNO',mostObs:'NEJVÍC PŘEKÁŽEK',tabToday:'⚡ DNES',tabClassic:'🏆 KLASIKA',missionsTitle:'Mise',missionsLead:'Splň mise a získej mince. Hotová mise se hned vymění za novou.',activeMissions:'AKTIVNÍ MISE',dailyStreak:'DENNÍ SÉRIE',streakHint:'Hraj každý den a dostaneš víc mincí.',achievements:'ÚSPĚCHY',gameOver:'KONEC JÍZDY',contCoins:'▶ POKRAČOVAT · 15 ✦',contAd:'▶ POKRAČOVAT ZA REKLAMU',again:'ZNOVU ↻',challengeBtn:'VYZVI',rematch:'ODVETA',shareBtn:'SDÍLET',menu:'MENU',pause:'PAUZA',resume:'▶ POKRAČOVAT',menuBtn:'☰ MENU',share2:'📤 SDÍLET',close:'✕ ZAVŘÍT',aPause:'Pauza',aSound:'Zvuk',aNav:'Hlavní nabídka',aResult:'Tvůj výsledek ve hře HOPSY!',aLang:'Jazyk',
+world:'SVĚT {n} · {w}',w0:'LOUKA',w1:'PLÁŽ',w2:'SNĚH',w3:'SOPKA',w4:'VESMÍR',sk_mint:'MÍČEK',sk_cat:'KOČKA',sk_robot:'ROBOT',sk_fox:'LIŠKA',sk_ghost:'DUCH',sk_dragon:'DRAK',sk_bolt:'BLESK',sk_gold:'KRÁL',yourBest:'TVŮJ REKORD',player:'HRÁČ',friend:'Kamarád',shieldSaved:'◈ ŠTÍT TĚ ZACHRÁNIL',shieldHud:'◈ ŠTÍT',shieldPop:'ŠTÍT!',lifePlus:'♥ +1 ŽIVOT',lifeFull:'♥ PLNO +25',ouch:'AU! ♥ −1',lastLife:'POSLEDNÍ ŽIVOT!',livesLeft:'ZBÝVAJÍ {n} ŽIVOTY',closePass:'TĚSNĚ! +5',flowOn:'✦ FLOW! BONUSY ×2',rift:'✧ TRHLINA · HVĚZDY ×2',riftEnd:'+30 TRHLINA',passed:'⚔️ PŘEDJEL JSI: {n}',newRec:'🔥 NOVÝ REKORD!',newRecBig:'🔥 NOVÝ REKORD! 🔥',firstRec:'PRVNÍ REKORD!',resumed:'▶ POKRAČUJEŠ!',won:'⚔️ VÍTĚZSTVÍ! ⚔️',draw:'⚔️ REMÍZA!',leads:'⚔️ {n} VEDE',beat:'🏅 Porazil jsi {n} · +10 ✦',vsLine:'Ty {a} : {b} {n}',sendRematch:' · pošli mu odvetu!',decideNext:' · rozhodni to další jízdou!',tryAgain:' · zkus to znovu!',prevBest:'Předchozí rekord {a} · o {b} víc!',beatItNow:'Teď ho překonej!',missed:'Rekord {a} · chybělo {b} bodů',chipObs:'{n} PŘEKÁŽEK',chipNear:'{n}× TĚSNĚ',chipCombo:'KOMBO ×{n}',streakNews:'🔥 Denní série {n} · +{r} ✦',newRank:'🎖️ Nová hodnost: {n}!',missionDone:'🎯 Mise splněna: {m} · +{r} ✦',badgeNews:'🏆 Úspěch: {b} · +5 ✦',chInfo:'Dal {n} bodů. Stejná trať, jeho duch jede s tebou. Porazíš ho?',next:'Další: {r} za {n} RP',topRank:'Nejvyšší hodnost!',skinNeed:'🔒 {s} · chybí ti {n} mincí',skinUnlocked:'🎉 {s} odemčen!',skinReady:'✦ {s} je připraven!',nobody:'Zatím nikdo. Buď první!',loading:'Načítám celosvětový žebříček…',offline:'Online žebříček je teď nedostupný. Zkus to později.',worldDaily:'🌍 Svět · denní výzva {d} (UTC). Počítá se tvůj nejlepší pokus.',worldClassic:'🌍 Svět · nejlepší výsledky v klasice.',localDaily:'Tvoje denní výzvy (posledních 10 dní). Celosvětový žebříček se připravuje. Zatím se porovnávej s kamarády přes VYZVI: trať je dnes pro všechny stejná.',localDailyP:'Tvoje denní výzvy (posledních 10 dní). Trať je dnes pro všechny hráče stejná.',localClassic:'Tvých 10 nejlepších jízd na tomto zařízení.',dailyWord:'Denní výzva',duel:'Souboj',classicWord:'Klasika',shareLine:'🏁 {p} bodů · ★ {s} · 😮 {n}× těsně',shareCombo:' · kombo ×{n}',beatMe:'Překonáš mě?',copiedResult:'📋 Výsledek zkopírován, pošli ho kamarádům!',noChallenge:'Po pokračování nejde výzvu poslat. Zkus to bez něj!',challengeText:'⚔️ Vyzývám tě ve hře HOPSY! Dal jsem {n} bodů. Pojedeš stejnou trať proti mému duchovi. Porazíš mě?',copiedLink:'📋 Odkaz s výzvou zkopírován, pošli ho kamarádovi!',copyHint:'Zkopíruj text a pošli ho kamarádovi.',holdHint:'Podrž prst na obrázku a ulož si ho, nebo ho rovnou sdílej do Stories.',cardDaily:'DENNÍ VÝZVA {d}',cardDuel:'SOUBOJ S {n}',cardClassic:'KLASIKA',cardStats:'BODŮ  ·  ★ {s}  ·  {o} PŘEKÁŽEK',cardQ:'PŘEKONÁŠ MĚ?',
+m_starsRun:'Seber {n} hvězd v jedné hře',m_scoreRun:'Získej {n} bodů v jedné hře',m_obsRun:'Proleť {n} překážek v jedné hře',m_near:'Proleť {n}× TĚSNĚ kolem překážky',m_combo:'Dosáhni komba ×{n}',m_stars:'Nasbírej celkem {n} hvězd',m_games:'Odehraj {n} her',m_daily:'Zahraj si denní výzvu',m_flowRun:'Spusť FLOW {n}× v jedné hře',
+b_first:'⭐ První hvězda',b_collector:'✨ Sběratel · 25 ★',b_veteran:'🌟 Veterán · 100 ★',b_mission:'🎯 První mise',b_champion:'🏆 Šampion · 200 bodů',b_legend:'👑 Legenda · 500 bodů',b_wardrobe:'🎭 Šest hrdinů',b_dailyb:'⚡ Denní výzva',b_streak3:'🔥 Série 3 dny',b_near10:'😮 10× těsně'},
+en:{record:'BEST',todayMax:'TODAY',rival:'RIVAL',tapAnywhere:'TAP ANYWHERE',tapHint:'= FLIP GRAVITY · YOU HAVE 3 LIVES ♥',tagline:'ONE TAP. ENDLESS RIDE.',challengesYou:'CHALLENGES YOU',classic:'CLASSIC',daily:'⚡ DAILY CHALLENGE',dailyHud:'⚡ DAILY',sameTrack:'same track for everyone',todayN:'today {n}',bestN:'Best {n}',rank:'RANK',coins:'COINS',streak:'STREAK',play:'PLAY',navHome:'HOME',navHeroes:'HEROES',navBoard:'SCORES',navMissions:'MISSIONS',heroesTitle:'Heroes',heroesLead:'Every star gives you a coin. Unlock new heroes.',coinsN:'{n} COINS',walletHint:'Stars = coins · missions give bonuses',boardTitle:'Leaderboard',boardLead:'The daily challenge has the same track for every player in the world. Who goes the farthest?',profile:'YOUR PROFILE',nickname:'NICKNAME',language:'LANGUAGE',played:'PLAYED',mostObs:'MOST OBSTACLES',tabToday:'⚡ TODAY',tabClassic:'🏆 CLASSIC',missionsTitle:'Missions',missionsLead:'Complete missions to earn coins. A finished mission is replaced right away.',activeMissions:'ACTIVE MISSIONS',dailyStreak:'DAILY STREAK',streakHint:'Play every day to earn more coins.',achievements:'ACHIEVEMENTS',gameOver:'GAME OVER',contCoins:'▶ CONTINUE · 15 ✦',contAd:'▶ CONTINUE WITH AN AD',again:'AGAIN ↻',challengeBtn:'CHALLENGE',rematch:'REMATCH',shareBtn:'SHARE',menu:'MENU',pause:'PAUSED',resume:'▶ RESUME',menuBtn:'☰ MENU',share2:'📤 SHARE',close:'✕ CLOSE',aPause:'Pause',aSound:'Sound',aNav:'Main menu',aResult:'Your HOPSY! result',aLang:'Language',
+world:'WORLD {n} · {w}',w0:'MEADOW',w1:'BEACH',w2:'SNOW',w3:'VOLCANO',w4:'SPACE',sk_mint:'BALL',sk_cat:'CAT',sk_robot:'ROBOT',sk_fox:'FOX',sk_ghost:'GHOST',sk_dragon:'DRAGON',sk_bolt:'BOLT',sk_gold:'KING',yourBest:'YOUR BEST',player:'PLAYER',friend:'Friend',shieldSaved:'◈ SHIELD SAVED YOU',shieldHud:'◈ SHIELD',shieldPop:'SHIELD!',lifePlus:'♥ +1 LIFE',lifeFull:'♥ FULL +25',ouch:'OUCH! ♥ −1',lastLife:'LAST LIFE!',livesLeft:'{n} LIVES LEFT',closePass:'CLOSE! +5',flowOn:'✦ FLOW! BONUS ×2',rift:'✧ RIFT · STARS ×2',riftEnd:'+30 RIFT',passed:'⚔️ YOU PASSED {n}',newRec:'🔥 NEW BEST!',newRecBig:'🔥 NEW BEST! 🔥',firstRec:'FIRST RECORD!',resumed:'▶ YOU\'RE BACK!',won:'⚔️ VICTORY! ⚔️',draw:'⚔️ DRAW!',leads:'⚔️ {n} WINS',beat:'🏅 You beat {n} · +10 ✦',vsLine:'You {a} : {b} {n}',sendRematch:' · send a rematch!',decideNext:' · settle it next run!',tryAgain:' · try again!',prevBest:'Previous best {a} · {b} more!',beatItNow:'Now beat it!',missed:'Best {a} · {b} points short',chipObs:'{n} OBSTACLES',chipNear:'{n}× CLOSE',chipCombo:'COMBO ×{n}',streakNews:'🔥 Daily streak {n} · +{r} ✦',newRank:'🎖️ New rank: {n}!',missionDone:'🎯 Mission complete: {m} · +{r} ✦',badgeNews:'🏆 Achievement: {b} · +5 ✦',chInfo:'Scored {n}. Same track, their ghost rides with you. Can you beat them?',next:'Next: {r} in {n} RP',topRank:'Top rank!',skinNeed:'🔒 {s} · {n} more coins needed',skinUnlocked:'🎉 {s} unlocked!',skinReady:'✦ {s} is ready!',nobody:'Nobody yet. Be the first!',loading:'Loading the world leaderboard…',offline:'The online leaderboard is unavailable right now. Try again later.',worldDaily:'🌍 World · daily challenge {d} (UTC). Your best attempt counts.',worldClassic:'🌍 World · best classic scores.',localDaily:'Your daily challenges (last 10 days). The world leaderboard is coming soon. Until then, compare with friends via CHALLENGE: today\'s track is the same for everyone.',localDailyP:'Your daily challenges (last 10 days). Today\'s track is the same for every player.',localClassic:'Your 10 best runs on this device.',dailyWord:'Daily challenge',duel:'Duel',classicWord:'Classic',shareLine:'🏁 {p} points · ★ {s} · 😮 {n}× close',shareCombo:' · combo ×{n}',beatMe:'Can you beat me?',copiedResult:'📋 Result copied, send it to your friends!',noChallenge:'You can\'t send a challenge after continuing. Try without it!',challengeText:'⚔️ I challenge you in HOPSY! I scored {n}. Ride the same track against my ghost. Can you beat me?',copiedLink:'📋 Challenge link copied, send it to a friend!',copyHint:'Copy the text and send it to a friend.',holdHint:'Press and hold the image to save it, or share it straight to your Stories.',cardDaily:'DAILY CHALLENGE {d}',cardDuel:'DUEL VS {n}',cardClassic:'CLASSIC',cardStats:'POINTS  ·  ★ {s}  ·  {o} OBSTACLES',cardQ:'CAN YOU BEAT ME?',
+m_starsRun:'Collect {n} stars in one run',m_scoreRun:'Score {n} points in one run',m_obsRun:'Pass {n} obstacles in one run',m_near:'Make {n} CLOSE passes',m_combo:'Reach a ×{n} combo',m_stars:'Collect {n} stars in total',m_games:'Play {n} games',m_daily:'Play the daily challenge',m_flowRun:'Trigger FLOW {n}× in one run',
+b_first:'⭐ First star',b_collector:'✨ Collector · 25 ★',b_veteran:'🌟 Veteran · 100 ★',b_mission:'🎯 First mission',b_champion:'🏆 Champion · 200 points',b_legend:'👑 Legend · 500 points',b_wardrobe:'🎭 Six heroes',b_dailyb:'⚡ Daily challenge',b_streak3:'🔥 3-day streak',b_near10:'😮 10× close'},
+de:{record:'REKORD',todayMax:'HEUTE',rival:'GEGNER',tapAnywhere:'TIPP IRGENDWO',tapHint:'= SCHWERKRAFT UMKEHREN · DU HAST 3 LEBEN ♥',tagline:'EIN TIPP. ENDLOSE FAHRT.',challengesYou:'FORDERT DICH HERAUS',classic:'KLASSIK',daily:'⚡ TAGES-CHALLENGE',dailyHud:'⚡ TÄGLICH',sameTrack:'gleiche Strecke für alle',todayN:'heute {n}',bestN:'Rekord {n}',rank:'RANG',coins:'MÜNZEN',streak:'SERIE',play:'SPIELEN',navHome:'START',navHeroes:'HELDEN',navBoard:'RANGLISTE',navMissions:'MISSIONEN',heroesTitle:'Helden',heroesLead:'Jeder Stern bringt dir eine Münze. Schalte neue Helden frei.',coinsN:'{n} MÜNZEN',walletHint:'Sterne = Münzen · Missionen geben Bonus',boardTitle:'Rangliste',boardLead:'Die Tages-Challenge hat für alle Spieler der Welt die gleiche Strecke. Wer kommt am weitesten?',profile:'DEIN PROFIL',nickname:'SPITZNAME',language:'SPRACHE',played:'GESPIELT',mostObs:'MEISTE HINDERNISSE',tabToday:'⚡ HEUTE',tabClassic:'🏆 KLASSIK',missionsTitle:'Missionen',missionsLead:'Erfülle Missionen und verdiene Münzen. Eine erledigte Mission wird sofort ersetzt.',activeMissions:'AKTIVE MISSIONEN',dailyStreak:'TAGESSERIE',streakHint:'Spiel jeden Tag und erhalte mehr Münzen.',achievements:'ERFOLGE',gameOver:'SPIEL VORBEI',contCoins:'▶ WEITER · 15 ✦',contAd:'▶ WEITER MIT WERBUNG',again:'NOCHMAL ↻',challengeBtn:'FORDERN',rematch:'REVANCHE',shareBtn:'TEILEN',menu:'MENÜ',pause:'PAUSE',resume:'▶ WEITER',menuBtn:'☰ MENÜ',share2:'📤 TEILEN',close:'✕ SCHLIESSEN',aPause:'Pause',aSound:'Ton',aNav:'Hauptmenü',aResult:'Dein HOPSY!-Ergebnis',aLang:'Sprache',
+world:'WELT {n} · {w}',w0:'WIESE',w1:'STRAND',w2:'SCHNEE',w3:'VULKAN',w4:'WELTALL',sk_mint:'BALL',sk_cat:'KATZE',sk_robot:'ROBOTER',sk_fox:'FUCHS',sk_ghost:'GEIST',sk_dragon:'DRACHE',sk_bolt:'BLITZ',sk_gold:'KÖNIG',yourBest:'DEIN REKORD',player:'SPIELER',friend:'Freund',shieldSaved:'◈ SCHILD HAT DICH GERETTET',shieldHud:'◈ SCHILD',shieldPop:'SCHILD!',lifePlus:'♥ +1 LEBEN',lifeFull:'♥ VOLL +25',ouch:'AUA! ♥ −1',lastLife:'LETZTES LEBEN!',livesLeft:'NOCH {n} LEBEN',closePass:'KNAPP! +5',flowOn:'✦ FLOW! BONUS ×2',rift:'✧ RISS · STERNE ×2',riftEnd:'+30 RISS',passed:'⚔️ ÜBERHOLT: {n}',newRec:'🔥 NEUER REKORD!',newRecBig:'🔥 NEUER REKORD! 🔥',firstRec:'ERSTER REKORD!',resumed:'▶ WEITER GEHT\'S!',won:'⚔️ SIEG! ⚔️',draw:'⚔️ UNENTSCHIEDEN!',leads:'⚔️ {n} FÜHRT',beat:'🏅 Du hast {n} geschlagen · +10 ✦',vsLine:'Du {a} : {b} {n}',sendRematch:' · schick eine Revanche!',decideNext:' · entscheide es im nächsten Lauf!',tryAgain:' · versuch es nochmal!',prevBest:'Alter Rekord {a} · {b} mehr!',beatItNow:'Jetzt knack ihn!',missed:'Rekord {a} · {b} Punkte gefehlt',chipObs:'{n} HINDERNISSE',chipNear:'{n}× KNAPP',chipCombo:'KOMBO ×{n}',streakNews:'🔥 Tagesserie {n} · +{r} ✦',newRank:'🎖️ Neuer Rang: {n}!',missionDone:'🎯 Mission erfüllt: {m} · +{r} ✦',badgeNews:'🏆 Erfolg: {b} · +5 ✦',chInfo:'Hat {n} Punkte. Gleiche Strecke, der Geist fährt mit dir. Schaffst du mehr?',next:'Nächster: {r} in {n} RP',topRank:'Höchster Rang!',skinNeed:'🔒 {s} · dir fehlen {n} Münzen',skinUnlocked:'🎉 {s} freigeschaltet!',skinReady:'✦ {s} ist bereit!',nobody:'Noch niemand. Sei der Erste!',loading:'Weltrangliste wird geladen…',offline:'Die Online-Rangliste ist gerade nicht erreichbar. Versuch es später.',worldDaily:'🌍 Welt · Tages-Challenge {d} (UTC). Dein bester Versuch zählt.',worldClassic:'🌍 Welt · beste Klassik-Ergebnisse.',localDaily:'Deine Tages-Challenges (letzte 10 Tage). Die Weltrangliste kommt bald. Bis dahin vergleiche dich über FORDERN mit Freunden: Die Strecke ist heute für alle gleich.',localDailyP:'Deine Tages-Challenges (letzte 10 Tage). Die Strecke ist heute für alle Spieler gleich.',localClassic:'Deine 10 besten Läufe auf diesem Gerät.',dailyWord:'Tages-Challenge',duel:'Duell',classicWord:'Klassik',shareLine:'🏁 {p} Punkte · ★ {s} · 😮 {n}× knapp',shareCombo:' · Kombo ×{n}',beatMe:'Schaffst du mehr?',copiedResult:'📋 Ergebnis kopiert, schick es deinen Freunden!',noChallenge:'Nach dem Weitermachen geht keine Challenge. Versuch es ohne!',challengeText:'⚔️ Ich fordere dich in HOPSY! heraus. Ich habe {n} Punkte. Fahr die gleiche Strecke gegen meinen Geist. Schaffst du mehr?',copiedLink:'📋 Challenge-Link kopiert, schick ihn einem Freund!',copyHint:'Kopiere den Text und schick ihn einem Freund.',holdHint:'Halte das Bild gedrückt, um es zu speichern, oder teile es direkt in deine Stories.',cardDaily:'TAGES-CHALLENGE {d}',cardDuel:'DUELL GEGEN {n}',cardClassic:'KLASSIK',cardStats:'PUNKTE  ·  ★ {s}  ·  {o} HINDERNISSE',cardQ:'SCHAFFST DU MEHR?',
+m_starsRun:'Sammle {n} Sterne in einem Lauf',m_scoreRun:'Erziele {n} Punkte in einem Lauf',m_obsRun:'Überwinde {n} Hindernisse in einem Lauf',m_near:'Schaff {n}× KNAPP vorbei',m_combo:'Erreiche Kombo ×{n}',m_stars:'Sammle insgesamt {n} Sterne',m_games:'Spiele {n} Runden',m_daily:'Spiele die Tages-Challenge',m_flowRun:'Löse FLOW {n}× in einem Lauf aus',
+b_first:'⭐ Erster Stern',b_collector:'✨ Sammler · 25 ★',b_veteran:'🌟 Veteran · 100 ★',b_mission:'🎯 Erste Mission',b_champion:'🏆 Champion · 200 Punkte',b_legend:'👑 Legende · 500 Punkte',b_wardrobe:'🎭 Sechs Helden',b_dailyb:'⚡ Tages-Challenge',b_streak3:'🔥 3 Tage Serie',b_near10:'😮 10× knapp'},
+es:{record:'RÉCORD',todayMax:'HOY',rival:'RIVAL',tapAnywhere:'TOCA DONDE SEA',tapHint:'= INVIERTE LA GRAVEDAD · TIENES 3 VIDAS ♥',tagline:'UN TOQUE. CARRERA SIN FIN.',challengesYou:'TE RETA',classic:'CLÁSICO',daily:'⚡ RETO DIARIO',dailyHud:'⚡ DIARIO',sameTrack:'misma pista para todos',todayN:'hoy {n}',bestN:'Récord {n}',rank:'RANGO',coins:'MONEDAS',streak:'RACHA',play:'JUGAR',navHome:'INICIO',navHeroes:'HÉROES',navBoard:'RANKING',navMissions:'MISIONES',heroesTitle:'Héroes',heroesLead:'Cada estrella te da una moneda. Desbloquea nuevos héroes.',coinsN:'{n} MONEDAS',walletHint:'Estrellas = monedas · las misiones dan bonus',boardTitle:'Clasificación',boardLead:'El reto diario tiene la misma pista para todos los jugadores del mundo. ¿Quién llega más lejos?',profile:'TU PERFIL',nickname:'APODO',language:'IDIOMA',played:'JUGADAS',mostObs:'MÁS OBSTÁCULOS',tabToday:'⚡ HOY',tabClassic:'🏆 CLÁSICO',missionsTitle:'Misiones',missionsLead:'Completa misiones y gana monedas. Una misión terminada se reemplaza al instante.',activeMissions:'MISIONES ACTIVAS',dailyStreak:'RACHA DIARIA',streakHint:'Juega cada día y gana más monedas.',achievements:'LOGROS',gameOver:'FIN DEL JUEGO',contCoins:'▶ CONTINUAR · 15 ✦',contAd:'▶ CONTINUAR CON UN ANUNCIO',again:'OTRA VEZ ↻',challengeBtn:'RETAR',rematch:'REVANCHA',shareBtn:'COMPARTIR',menu:'MENÚ',pause:'PAUSA',resume:'▶ SEGUIR',menuBtn:'☰ MENÚ',share2:'📤 COMPARTIR',close:'✕ CERRAR',aPause:'Pausa',aSound:'Sonido',aNav:'Menú principal',aResult:'Tu resultado en HOPSY!',aLang:'Idioma',
+world:'MUNDO {n} · {w}',w0:'PRADERA',w1:'PLAYA',w2:'NIEVE',w3:'VOLCÁN',w4:'ESPACIO',sk_mint:'BOLA',sk_cat:'GATO',sk_robot:'ROBOT',sk_fox:'ZORRO',sk_ghost:'FANTASMA',sk_dragon:'DRAGÓN',sk_bolt:'RAYO',sk_gold:'REY',yourBest:'TU RÉCORD',player:'JUGADOR',friend:'Amigo',shieldSaved:'◈ EL ESCUDO TE SALVÓ',shieldHud:'◈ ESCUDO',shieldPop:'¡ESCUDO!',lifePlus:'♥ +1 VIDA',lifeFull:'♥ LLENO +25',ouch:'¡AY! ♥ −1',lastLife:'¡ÚLTIMA VIDA!',livesLeft:'QUEDAN {n} VIDAS',closePass:'¡CERCA! +5',flowOn:'✦ ¡FLOW! BONUS ×2',rift:'✧ GRIETA · ESTRELLAS ×2',riftEnd:'+30 GRIETA',passed:'⚔️ ADELANTASTE A {n}',newRec:'🔥 ¡NUEVO RÉCORD!',newRecBig:'🔥 ¡NUEVO RÉCORD! 🔥',firstRec:'¡PRIMER RÉCORD!',resumed:'▶ ¡SIGUES!',won:'⚔️ ¡VICTORIA! ⚔️',draw:'⚔️ ¡EMPATE!',leads:'⚔️ GANA {n}',beat:'🏅 Venciste a {n} · +10 ✦',vsLine:'Tú {a} : {b} {n}',sendRematch:' · ¡manda la revancha!',decideNext:' · ¡decídelo en la próxima!',tryAgain:' · ¡inténtalo otra vez!',prevBest:'Récord anterior {a} · ¡{b} más!',beatItNow:'¡Ahora supéralo!',missed:'Récord {a} · faltaron {b} puntos',chipObs:'{n} OBSTÁCULOS',chipNear:'{n}× CERCA',chipCombo:'COMBO ×{n}',streakNews:'🔥 Racha diaria {n} · +{r} ✦',newRank:'🎖️ ¡Nuevo rango: {n}!',missionDone:'🎯 Misión cumplida: {m} · +{r} ✦',badgeNews:'🏆 Logro: {b} · +5 ✦',chInfo:'Hizo {n} puntos. Misma pista, su fantasma corre contigo. ¿Puedes ganarle?',next:'Siguiente: {r} en {n} RP',topRank:'¡Rango máximo!',skinNeed:'🔒 {s} · te faltan {n} monedas',skinUnlocked:'🎉 ¡{s} desbloqueado!',skinReady:'✦ ¡{s} está listo!',nobody:'Nadie aún. ¡Sé el primero!',loading:'Cargando la clasificación mundial…',offline:'La clasificación online no está disponible ahora. Inténtalo más tarde.',worldDaily:'🌍 Mundo · reto diario {d} (UTC). Cuenta tu mejor intento.',worldClassic:'🌍 Mundo · mejores puntuaciones en clásico.',localDaily:'Tus retos diarios (últimos 10 días). La clasificación mundial llegará pronto. Mientras tanto, compárate con amigos con RETAR: hoy la pista es igual para todos.',localDailyP:'Tus retos diarios (últimos 10 días). Hoy la pista es igual para todos los jugadores.',localClassic:'Tus 10 mejores partidas en este dispositivo.',dailyWord:'Reto diario',duel:'Duelo',classicWord:'Clásico',shareLine:'🏁 {p} puntos · ★ {s} · 😮 {n}× cerca',shareCombo:' · combo ×{n}',beatMe:'¿Me superas?',copiedResult:'📋 Resultado copiado, ¡envíalo a tus amigos!',noChallenge:'No puedes retar después de continuar. ¡Inténtalo sin continuar!',challengeText:'⚔️ Te reto en HOPSY! Hice {n} puntos. Corre la misma pista contra mi fantasma. ¿Me superas?',copiedLink:'📋 Enlace del reto copiado, ¡envíaselo a un amigo!',copyHint:'Copia el texto y envíaselo a un amigo.',holdHint:'Mantén pulsada la imagen para guardarla o compártela directamente en tus Stories.',cardDaily:'RETO DIARIO {d}',cardDuel:'DUELO CONTRA {n}',cardClassic:'CLÁSICO',cardStats:'PUNTOS  ·  ★ {s}  ·  {o} OBSTÁCULOS',cardQ:'¿ME SUPERAS?',
+m_starsRun:'Recoge {n} estrellas en una partida',m_scoreRun:'Consigue {n} puntos en una partida',m_obsRun:'Supera {n} obstáculos en una partida',m_near:'Pasa {n}× MUY CERCA de un obstáculo',m_combo:'Logra un combo ×{n}',m_stars:'Recoge {n} estrellas en total',m_games:'Juega {n} partidas',m_daily:'Juega el reto diario',m_flowRun:'Activa FLOW {n}× en una partida',
+b_first:'⭐ Primera estrella',b_collector:'✨ Coleccionista · 25 ★',b_veteran:'🌟 Veterano · 100 ★',b_mission:'🎯 Primera misión',b_champion:'🏆 Campeón · 200 puntos',b_legend:'👑 Leyenda · 500 puntos',b_wardrobe:'🎭 Seis héroes',b_dailyb:'⚡ Reto diario',b_streak3:'🔥 Racha de 3 días',b_near10:'😮 10× cerca'}
+};
+let LANG='cs';
+function detectLang(){const l=((navigator.languages&&navigator.languages[0])||navigator.language||'en').toLowerCase();if(l.startsWith('cs')||l.startsWith('sk'))return'cs';if(l.startsWith('de'))return'de';if(l.startsWith('es'))return'es';return'en'}
+function t(k,v){let s=(I18N[LANG]&&I18N[LANG][k]);if(s==null)s=I18N.en[k]!=null?I18N.en[k]:k;if(v)for(const q in v)s=s.split('{'+q+'}').join(v[q]);return s}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
+  document.querySelectorAll('[data-i18n-alt]').forEach(el=>el.setAttribute('alt',t(el.dataset.i18nAlt)));
+  const L=LANGS.find(x=>x[0]===LANG);const lc=document.getElementById('langCode');if(lc&&L)lc.textContent=L[1];
+  const sel=document.getElementById('langSel');if(sel)sel.value=LANG;
+}
 
 /* ---------- data ---------- */
 const SKINS=[
@@ -325,7 +366,8 @@ let S=freshSave();
   if(!S.pid)S.pid=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36));
   if(!Array.isArray(S.unlocked))S.unlocked=[0,1,2];
   if(!S.unlocked.includes(S.skin))S.skin=0;
-  if(!S.nick)S.nick='HRÁČ'+Math.floor(1000+Math.random()*9000);
+  if(!S.lang||!I18N[S.lang])S.lang=detectLang();LANG=S.lang;
+  if(!S.nick)S.nick=t('player')+Math.floor(1000+Math.random()*9000);
 })();
 let saveTimer=0;
 function save(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>lsSet(KEY,JSON.stringify(S)),60)}
@@ -354,7 +396,7 @@ function ensureMissions(){
   while(S.missions.length<3)S.missions.push(newMission(S.missions.map(m=>m.t)));
 }
 ensureMissions();
-function missionText(m){return MTYPES.find(x=>x.t===m.t).txt(m.goal)}
+function missionText(m){return t('m_'+m.t,{n:m.goal})}
 
 /* ---------- úspěchy ---------- */
 const BADGES=[
@@ -363,7 +405,7 @@ const BADGES=[
  ['wardrobe','🎭 Šest hrdinů',()=>S.unlocked.length>=6],['dailyb','⚡ Denní výzva',()=>Object.keys(S.dailyHist).length>=1],
  ['streak3','🔥 Série 3 dny',()=>S.streak.count>=3],['near10','😮 10× těsně',()=>S.nearTotal>=10]
 ];
-function checkBadges(){const out=[];for(const [id,name,ok] of BADGES){if(ok()&&!S.achievements.includes(id)){S.achievements.push(id);S.coins+=5;out.push(name)}}return out}
+function checkBadges(){const out=[];for(const [id,name,ok] of BADGES){if(ok()&&!S.achievements.includes(id)){S.achievements.push(id);S.coins+=5;out.push(t('b_'+id))}}return out}
 
 /* ---------- online žebříček (Supabase REST) ---------- */
 const online=!!(ONLINE.url&&ONLINE.key);
@@ -494,12 +536,13 @@ let shield=0,invuln=0,shake=0,flash=0,land=0,banner='',bannerT=0,dyingT=0,contin
 let hudCache={};
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function hashStr(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const skinName=s=>t('sk_'+s.id),worldName=i=>t('w'+i);
 const MAXL=3;let lives=3;
 function setLives(hit){const el=$('hudLives');let h='';for(let i=0;i<MAXL;i++)h+=i<lives?'♥':'<span class="off">♥</span>';el.innerHTML=h;if(hit){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}}
 const riftAt=d=>d>=6000&&(d-6000)%9000<1800;
 const baseSpeed=d=>Math.min(540,240+d*.0075);
 const speedAt=d=>baseSpeed(d)*(riftAt(d)?1.1:1);
-let runSeed=0,flipLog=[],challenge=null,ghostName='TVŮJ REKORD',ghostEnd=Infinity,passedGhost=false;
+let runSeed=0,flipLog=[],challenge=null,ghostName='',ghostEnd=Infinity,passedGhost=false;
 
 function setHud(id,val){if(hudCache[id]!==val){hudCache[id]=val;$(id).textContent=val}}
 
@@ -511,16 +554,16 @@ function startRun(){
   dist=0;nextX=760;lastSide=1;grav=1;py=CORR-R;vy=0;objs=[];parts=[];pops=[];trail=[];rings=[];
   prot=protT=riftAmp=0;bonus=points=world=runStars=runObs=runNear=runFlips=combo=maxCombo=flow=flowCount=riftCount=0;comboUntil=flowUntil=0;
   shield=invuln=shake=flash=land=0;lives=MAXL;bannerT=0;continued=false;riftOn=false;time=0;ghostRec=[];hudCache={};
-  ghost=null;ghostName='TVŮJ REKORD';ghostEnd=Infinity;passedGhost=false;
+  ghost=null;ghostName=t('yourBest');ghostEnd=Infinity;passedGhost=false;
   if(mode==='daily'&&S.daily.day===day&&S.daily.ghost){ghost=S.daily.ghost.split(',').map(Number)}
   if(mode==='challenge'){ghost=simulateGhost(challenge.flips,challenge.dist);ghostName=challenge.nick;ghostEnd=challenge.dist}
   buildBg();stepPalette(0,true);mStep=0;mNext=0;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}
   if(S.runs>0&&S.runs%3===0)ADS.breakpoint();
   state='playing';paused=false;document.body.classList.remove('inMenu');
   $('menu').hidden=true;$('over').hidden=true;$('hud').hidden=false;$('pauseOv').hidden=true;
-  $('bestLabel').textContent=mode==='daily'?'DNES MAX':mode==='challenge'?'SOUPEŘ':'REKORD';
+  $('bestLabel').textContent=t(mode==='daily'?'todayMax':mode==='challenge'?'rival':'record');
   setHud('best',String(mode==='daily'?(S.daily.day===day?S.daily.best:0):mode==='challenge'?challenge.score:S.best));
-  setHud('score','0');setHud('hudStars','★ 0');setLives();setHud('hudShield','');setHud('hudWorld',mode==='daily'?'⚡ DENNÍ · '+fmtDay(day):mode==='challenge'?'⚔️ VS '+challenge.nick:'SVĚT 1 · '+WORLDS[0].name);setHud('hudFlow','');
+  setHud('score','0');setHud('hudStars','★ 0');setLives();setHud('hudShield','');setHud('hudWorld',mode==='daily'?t('dailyHud')+' · '+fmtDay(day):mode==='challenge'?'⚔️ VS '+challenge.nick:t('world',{n:1,w:worldName(0)}));setHud('hudFlow','');
   $('flowBar').firstElementChild.style.width='0%';
   $('tutorial').hidden=S.tutorialDone;
   tone(540,.12);last=performance.now();
@@ -593,15 +636,15 @@ function update(dt){
   vy=clamp(vy+grav*1500*dt,-760,760);py+=vy*dt;
   if(py<R){if(vy<-300)burst(PX,R,'#ffffff',4,90);py=R;vy=0}
   if(py>CORR-R){if(vy>300)burst(PX,CORR-R,'#ffffff',4,90);py=CORR-R;vy=0}
-  trail.unshift({x:PX,y:py});if(trail.length>12)trail.pop();
+  if(!(stepN&1)){trail.unshift({x:PX,y:py});if(trail.length>12)trail.pop()}
   if(mode==='daily'&&Math.floor(dist/10)>ghostRec.length-1)ghostRec.push(Math.round(py));
 
   // trhlina (každých ~9000 jednotek, 1800 dlouhá)
   const inR=riftAt(dist);
-  if(inR&&!riftOn){riftOn=true;showBanner('✧ TRHLINA · HVĚZDY ×2',1.6);tone(520,.25,'triangle',.05)}
-  if(!inR&&riftOn){riftOn=false;riftCount++;bonus+=30;popText('+30 TRHLINA','#d9b8ff');tone(940,.24,'sine',.06)}
+  if(inR&&!riftOn){riftOn=true;showBanner(t('rift'),1.6);tone(520,.25,'triangle',.05)}
+  if(!inR&&riftOn){riftOn=false;riftCount++;bonus+=30;popText(t('riftEnd'),'#d9b8ff');tone(940,.24,'sine',.06)}
 
-  if(!passedGhost&&dist>ghostEnd){passedGhost=true;showBanner('⚔️ PŘEDJEL JSI: '+ghostName,1.6);burst(PX+40,CORR/2,'#ff4ea9',30);tone(1180,.25,'triangle',.07);buzz(20)}
+  if(!passedGhost&&dist>ghostEnd){passedGhost=true;showBanner(t('passed',{n:ghostName}),1.6);burst(PX+40,CORR/2,'#ff4ea9',30);tone(1180,.25,'triangle',.07);buzz(20)}
   // FLOW
   if(flowUntil&&dist>flowUntil){flowUntil=0;flow=0}
   if(comboUntil&&dist>comboUntil){combo=0;comboUntil=0}
@@ -612,23 +655,23 @@ function update(dt){
       if(sx>PX+R+2||o.passed)continue;
       if(sx+o.w<PX-R){ // minuli jsme ji
         o.passed=true;if(o.twin)continue;runObs++;
-        if(o.near<14){scaredT=time;runNear++;S.nearTotal++;bonus+=5;popText('TĚSNĚ! +5','#fff36b');tone(1040,.08,'square',.03);shake=Math.max(shake,3)}
-        if(flowUntil){bonus+=3}else{flow=Math.min(100,flow+(o.near<14?22:13));if(flow>=100){flowUntil=dist+sp*6;flowCount++;showBanner('✦ FLOW! BONUSY ×2',1.5);burst(PX,py,'#ffd400',16);burst(PX,py,'#ff5a8a',14);tone(880,.28,'triangle',.06)}}
+        if(o.near<14){scaredT=time;runNear++;S.nearTotal++;bonus+=5;popText(t('closePass'),'#fff36b');tone(1040,.08,'square',.03);shake=Math.max(shake,3)}
+        if(flowUntil){bonus+=3}else{flow=Math.min(100,flow+(o.near<14?22:13));if(flow>=100){flowUntil=dist+sp*6;flowCount++;showBanner(t('flowOn'),1.5);burst(PX,py,'#ffd400',16);burst(PX,py,'#ff5a8a',14);tone(880,.28,'triangle',.06)}}
         continue;
       }
       // kolize (kruh × obdélník, s malou tolerancí)
       const nx=clamp(PX,sx,sx+o.w),ny=clamp(py,o.y,o.y+o.h),dx=PX-nx,dy=py-ny,dd=Math.hypot(dx,dy);
       o.near=Math.min(o.near,dd-R);
       if(dd<R-5&&!invuln){
-        if(shield){shield=0;invuln=.6;o.passed=true;o.x=-9999;burst(PX,py,'#83ffef',26);showBanner('◈ ŠTÍT TĚ ZACHRÁNIL',1.1);tone(520,.25);setHud('hudShield','');shake=8}
+        if(shield){shield=0;invuln=.6;o.passed=true;o.x=-9999;burst(PX,py,'#83ffef',26);showBanner(t('shieldSaved'),1.1);tone(520,.25);setHud('hudShield','');shake=8}
         else if(lives>1){lives--;setLives(true);invuln=1.6;o.passed=true;o.x=-9999;shake=10;burst(PX,py,'#ff5a5f',22,220);
-          popText('AU! ♥ −1','#ff5a5f');showBanner(lives===1?'POSLEDNÍ ŽIVOT!':'ZBÝVAJÍ '+lives+' ŽIVOTY',1.2);tone(220,.3,'square',.06);buzz(35)}
+          popText(t('ouch'),'#ff5a5f');showBanner(lives===1?t('lastLife'):t('livesLeft',{n:lives}),1.2);tone(220,.3,'square',.06);buzz(35)}
         else{lives=0;setLives(true);crash();return}
       }
     }else if(!o.got&&Math.abs(sx-PX)<R+o.r&&Math.abs(o.y-py)<R+o.r&&Math.hypot(sx-PX,o.y-py)<R+o.r){
       o.got=true;
-      if(o.k==='l'){if(lives<MAXL){lives++;setLives();popText('♥ +1 ŽIVOT','#ff5a5f')}else{bonus+=25;popText('♥ PLNO +25','#ff5a5f')}burst(PX,py,'#ff5a5f',18);tone(760,.12,'triangle',.06);setTimeout(()=>tone(1020,.15,'triangle',.06),90)}
-      else if(o.k==='h'){shield=1;setHud('hudShield','◈ ŠTÍT');burst(PX,py,'#80fdf2',18);tone(680,.2);popText('ŠTÍT!','#9ffff3')}
+      if(o.k==='l'){if(lives<MAXL){lives++;setLives();popText(t('lifePlus'),'#ff5a5f')}else{bonus+=25;popText(t('lifeFull'),'#ff5a5f')}burst(PX,py,'#ff5a5f',18);tone(760,.12,'triangle',.06);setTimeout(()=>tone(1020,.15,'triangle',.06),90)}
+      else if(o.k==='h'){shield=1;setHud('hudShield',t('shieldHud'));burst(PX,py,'#80fdf2',18);tone(680,.2);popText(t('shieldPop'),'#9ffff3')}
       else{
         combo=comboUntil?Math.min(5,combo+1):1;comboUntil=dist+900;maxCombo=Math.max(maxCombo,combo);
         const v=3*Math.min(combo,5)*((riftOn||flowUntil)?2:1);bonus+=v;runStars++;S.coins++;S.totalStars++;
@@ -642,9 +685,9 @@ function update(dt){
   const np=Math.floor(dist/60)+bonus;
   if(np!==points){points=np;setHud('score',String(points));
     const nw=Math.floor(points/250)%WORLDS.length;
-    if(nw!==world){prevWorld=world;world=nw;worldFade=0;if(mode==='classic')setHud('hudWorld','SVĚT '+(Math.floor(points/250)+1)+' · '+WORLDS[world].name);showBanner('🌍 '+WORLDS[world].name,1.3);tone(780,.2)}
+    if(nw!==world){prevWorld=world;world=nw;worldFade=0;if(mode==='classic')setHud('hudWorld',t('world',{n:Math.floor(points/250)+1,w:worldName(world)}));showBanner('🌍 '+worldName(world),1.3);tone(780,.2)}
     const bestNow=mode==='daily'?(S.daily.day===todayUTC()?S.daily.best:0):mode==='challenge'?challenge.score:S.best;
-    if(bestNow>0&&points>bestNow&&!hudCache.beat){hudCache.beat=1;showBanner('🔥 NOVÝ REKORD!',1.4);tone(1200,.2,'triangle',.06)}
+    if(bestNow>0&&points>bestNow&&!hudCache.beat){hudCache.beat=1;showBanner(t('newRec'),1.4);tone(1200,.2,'triangle',.06)}
   }
   const fw=flowUntil?100:Math.floor(flow);
   if(hudCache.fw!==fw){hudCache.fw=fw;$('flowBar').firstElementChild.style.width=fw+'%'}
@@ -737,20 +780,25 @@ function drawSkinIcon(cvs,id){
   const d=Math.min(devicePixelRatio||1,2);cvs.width=cvs.height=Math.round(60*d);const c=cvs.getContext('2d');c.setTransform(d,0,0,d,0,0);
   drawHero(c,30,35,.82,0,0,{id,look:1,t:0});
 }
+// pevný krok fyziky: hra běží stejně na 60, 120 i 144 Hz displejích
+const STEP=1/120;let acc=0,stepN=0;
 function frame(t){
-  const dt=Math.min(.033,Math.max(0,(t-last)/1000));last=t;
-  update(dt);stepPalette(dt);
+  const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
+  acc+=dt;let n=0;while(acc>=STEP&&n<8){update(STEP);acc-=STEP;n++;stepN++}
+  if(n>=8)acc=0;
+  stepPalette(dt);
   if(state!=='menu')render();else drawPreview();
   requestAnimationFrame(frame);
 }
 
 /* ---------- konec hry, odměny ---------- */
 let continueTimer=0;
+const tr=(k,v)=>t(k,v);
 function gameOver(){
   state='over';const day=todayUTC(),news=[];
   let isRecord=false,prevBest;
   // denní série
-  if(S.streak.last!==day){const diff=S.streak.last?dayDiff(S.streak.last,day):99;S.streak.count=diff===1?S.streak.count+1:1;S.streak.last=day;const rew=Math.min(20,3+S.streak.count*2);S.coins+=rew;news.push(`🔥 Denní série ${S.streak.count} · +${rew} ✦`)}
+  if(S.streak.last!==day){const diff=S.streak.last?dayDiff(S.streak.last,day):99;S.streak.count=diff===1?S.streak.count+1:1;S.streak.last=day;const rew=Math.min(20,3+S.streak.count*2);S.coins+=rew;news.push(tr('streakNews',{n:S.streak.count,r:rew}))}
   if(mode==='daily'){
     if(S.daily.day!==day)S.daily={day,best:0,ghost:'',plays:0};
     S.daily.plays++;prevBest=S.daily.best;
@@ -767,29 +815,29 @@ function gameOver(){
   }
   S.runs++;S.bestObstacles=Math.max(S.bestObstacles,runObs);
   const rp=Math.max(1,Math.floor(points/35)+Math.floor(runObs/4)+flowCount*2+(mode==='daily'?3:0));
-  const oldRank=rankIdx();S.rp+=rp;if(rankIdx()>oldRank)news.push('🎖️ Nová hodnost: '+RANKS[rankIdx()][0]+'!');
+  const oldRank=rankIdx();S.rp+=rp;if(rankIdx()>oldRank)news.push(tr('newRank',{n:RANKS[rankIdx()][0]}));
   // mise
   const runVals={starsRun:runStars,scoreRun:points,obsRun:runObs,combo:maxCombo,flowRun:flowCount};
   const addVals={near:runNear,stars:runStars,games:1,daily:mode==='daily'?1:0};
   S.missions=S.missions.map(m=>{
     if(m.t in runVals)m.p=Math.max(m.p,runVals[m.t]);else m.p+=addVals[m.t]||0;
-    if(m.p>=m.goal){S.coins+=m.reward;S.completedMissions++;news.push(`🎯 Mise splněna: ${missionText(m)} · +${m.reward} ✦`);return null}
+    if(m.p>=m.goal){S.coins+=m.reward;S.completedMissions++;news.push(tr('missionDone',{m:missionText(m),r:m.reward}));return null}
     return m;
   }).filter(Boolean);ensureMissions();
-  for(const b of checkBadges())news.push('🏆 Úspěch: '+b+' · +5 ✦');
+  for(const b of checkBadges())news.push(tr('badgeNews',{b}));
   S.tutorialDone=true;saveNow();
 
   $('hud').hidden=true;$('tutorial').hidden=true;
-  const t=$('overTitle');t.className=isRecord&&points>0?'record':'';
-  t.textContent=isRecord&&points>0?(prevBest>0?'🔥 NOVÝ REKORD! 🔥':'PRVNÍ REKORD!'):(mode==='daily'?'⚡ DENNÍ VÝZVA':'KONEC JÍZDY');
+  const ttl=$('overTitle');ttl.className=isRecord&&points>0?'record':'';
+  ttl.textContent=isRecord&&points>0?(prevBest>0?tr('newRecBig'):tr('firstRec')):(mode==='daily'?tr('daily'):tr('gameOver'));
   $('overScore').textContent=points;
-  if(mode==='challenge'){const won=points>challenge.score;t.className=won?'record':'';
-    t.textContent=won?'⚔️ VÍTĚZSTVÍ! ⚔️':points===challenge.score?'⚔️ REMÍZA!':'⚔️ '+challenge.nick+' VEDE';
-    if(won){S.coins+=10;news.unshift('🏅 Porazil jsi '+challenge.nick+' · +10 ✦');saveNow();tone(660,.15,'triangle',.06);setTimeout(()=>tone(990,.25,'triangle',.06),150)}}
+  if(mode==='challenge'){const won=points>challenge.score;ttl.className=won?'record':'';
+    ttl.textContent=won?tr('won'):points===challenge.score?tr('draw'):tr('leads',{n:challenge.nick});
+    if(won){S.coins+=10;news.unshift(tr('beat',{n:challenge.nick}));saveNow();tone(660,.15,'triangle',.06);setTimeout(()=>tone(990,.25,'triangle',.06),150)}}
   const bestRef=mode==='daily'?S.daily.best:S.best;
-  $('overSub').textContent=mode==='challenge'?`Ty ${points} : ${challenge.score} ${challenge.nick}`+(points>challenge.score?' · pošli mu odvetu!':points===challenge.score?' · rozhodni to další jízdou!':' · zkus to znovu!'):isRecord?(prevBest>0?`Předchozí rekord ${prevBest} · o ${points-prevBest} víc!`:'Teď ho překonej!'):`Rekord ${bestRef} · chybělo ${bestRef-points+1} bodů`;
-  const chips=[['★ '+runStars,'gold'],[runObs+' PŘEKÁŽEK'],[runNear+'× TĚSNĚ'],['+'+rp+' RP'],['✦ '+S.coins,'gold']];
-  if(maxCombo>1)chips.splice(1,0,['KOMBO ×'+maxCombo]);
+  $('overSub').textContent=mode==='challenge'?tr('vsLine',{a:points,b:challenge.score,n:challenge.nick})+(points>challenge.score?tr('sendRematch'):points===challenge.score?tr('decideNext'):tr('tryAgain')):isRecord?(prevBest>0?tr('prevBest',{a:prevBest,b:points-prevBest}):tr('beatItNow')):tr('missed',{a:bestRef,b:bestRef-points+1});
+  const chips=[['★ '+runStars,'gold'],[tr('chipObs',{n:runObs})],[tr('chipNear',{n:runNear})],['+'+rp+' RP'],['✦ '+S.coins,'gold']];
+  if(maxCombo>1)chips.splice(1,0,[tr('chipCombo',{n:maxCombo})]);
   $('overChips').innerHTML='';for(const [txt,cls] of chips){const s=document.createElement('span');s.className='chip'+(cls?' '+cls:'');s.textContent=txt;$('overChips').append(s)}
   $('overNews').innerHTML='';news.forEach((n,i)=>{const d=document.createElement('div');d.textContent=n;d.style.animationDelay=(i*.15)+'s';$('overNews').append(d)});
   if(isRecord&&points>0){tone(660,.15,'triangle',.06);setTimeout(()=>tone(990,.25,'triangle',.06),150)}
@@ -801,7 +849,7 @@ function gameOver(){
     continueTimer=setTimeout(()=>cb.hidden=true,5000);
   }else cb.hidden=true;
   $('continueAdBtn').hidden=!(mode==='classic'&&!continued&&points>=20&&ADS.available());
-  $('challengeBtn').textContent=mode==='challenge'&&points>challenge.score?'ODVETA':'VYZVI';
+  $('challengeBtn').textContent=tr(mode==='challenge'&&points>challenge.score?'rematch':'challengeBtn');
   $('over').hidden=false;overShownAt=performance.now();
   refreshMenu();
 }
@@ -816,7 +864,7 @@ function resumeAfterContinue(){
   lives=1;setLives();clearTimeout(continueTimer);$('continueAdBtn').hidden=true;
   objs=objs.filter(o=>o.x-dist>PX+500);nextX=Math.max(nextX,dist+viewW+200);invuln=2;
   state='playing';paused=false;$('over').hidden=true;$('hud').hidden=false;hudCache={};setHud('score',String(points));setHud('hudStars','★ '+runStars);
-  showBanner('▶ POKRAČUJEŠ!',1);last=performance.now();
+  showBanner(t('resumed'),1);last=performance.now();
 }
 
 /* ---------- menu ---------- */
@@ -836,10 +884,10 @@ function toMenu(){
 }
 function refreshMenu(){
   const day=todayUTC(),db=S.daily.day===day?S.daily.best:0;
-  $('classicInfo').textContent='Rekord '+S.best;
-  $('dailyInfo').textContent=fmtDay(day)+(db?' · dnes '+db:' · stejná trať pro všechny');
+  $('classicInfo').textContent=t('bestN',{n:S.best});
+  $('dailyInfo').textContent=fmtDay(day)+' · '+(db?t('todayN',{n:db}):t('sameTrack'));
   document.querySelectorAll('.modeBtn').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
-  $('chBtn').hidden=!challenge;if(challenge){$('chNick').textContent=challenge.nick.toUpperCase();$('chInfo').textContent='Dal '+challenge.score+' bodů. Stejná trať, jeho duch jede s tebou. Porazíš ho?'}
+  $('chBtn').hidden=!challenge;if(challenge){$('chNick').textContent=challenge.nick.toUpperCase();$('chInfo').textContent=t('chInfo',{n:challenge.score})}
   const ri=rankIdx(),next=RANKS[ri+1];
   $('homeRank').textContent=RANKS[ri][0];$('homeCoins').textContent=S.coins+' ✦';
   const alive=S.streak.last&&dayDiff(S.streak.last,day)<=1;$('homeStreak').textContent=(alive?S.streak.count:0)+' 🔥';
@@ -848,15 +896,15 @@ function refreshMenu(){
   const nick=$('nick');if(document.activeElement!==nick)nick.value=S.nick;
   $('rankName').textContent=RANKS[ri][0];$('rankRp').textContent=S.rp+' RP';
   $('rankFill').style.width=(next?clamp((S.rp-RANKS[ri][1])/(next[1]-RANKS[ri][1])*100,0,100):100)+'%';
-  $('rankNext').textContent=next?'Další: '+next[0]+' za '+(next[1]-S.rp)+' RP':'Nejvyšší hodnost!';
+  $('rankNext').textContent=next?t('next',{r:next[0],n:next[1]-S.rp}):t('topRank');
   $('statRuns').textContent=S.runs;$('statObs').textContent=S.bestObstacles;
   // hrdinové
-  $('wallet').firstChild.textContent=S.coins+' MINCÍ';
+  $('walletCoins').textContent=t('coinsN',{n:S.coins});
   const sk=$('skins');sk.innerHTML='';
   SKINS.forEach((s,i)=>{const b=document.createElement('button');const own=S.unlocked.includes(i);
     b.className='skin'+(i===S.skin?' selected':'')+(own?'':' locked')+(!own&&S.coins>=s.cost?' afford':'');
     b.innerHTML='<canvas></canvas><small></small>';const sel=i===S.skin;drawSkinIcon(b.querySelector('canvas'),s.id);
-    b.querySelector('small').textContent=own?s.name:s.name+' · '+s.cost+'✦';b.onclick=()=>pickSkin(i);sk.append(b)});
+    b.querySelector('small').textContent=own?skinName(s):skinName(s)+' · '+s.cost+'✦';b.onclick=()=>pickSkin(i);sk.append(b)});
   const canBuy=SKINS.some((s,i)=>!S.unlocked.includes(i)&&S.coins>=s.cost);
   setDot('heroes',canBuy);
   // mise
@@ -871,44 +919,44 @@ function setDot(page,on){const b=document.querySelector('.navBtn[data-page="'+pa
 function pickSkin(i){
   const s=SKINS[i];
   if(!S.unlocked.includes(i)){
-    if(S.coins<s.cost){$('skinMsg').textContent='🔒 '+s.name+' · chybí ti '+(s.cost-S.coins)+' mincí';tone(180,.12);return}
-    S.coins-=s.cost;S.unlocked.push(i);$('skinMsg').textContent='🎉 '+s.name+' odemčen!';tone(880,.2,'triangle');for(const b of checkBadges())toast('🏆 '+b+' · +5 ✦');
-  }else $('skinMsg').textContent='✦ '+s.name+' je připraven!';
+    if(S.coins<s.cost){$('skinMsg').textContent=t('skinNeed',{s:skinName(s),n:s.cost-S.coins});tone(180,.12);return}
+    S.coins-=s.cost;S.unlocked.push(i);$('skinMsg').textContent=t('skinUnlocked',{s:skinName(s)});tone(880,.2,'triangle');for(const b of checkBadges())toast(t('badgeNews',{b}));
+  }else $('skinMsg').textContent=t('skinReady',{s:skinName(s)});
   S.skin=i;save();refreshMenu();tone(500+i*80,.08);
 }
 async function renderBoard(){
   const day=todayUTC(),list=$('boardList'),note=$('boardNote');
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.board===boardTab));
-  const fill=rows=>{list.innerHTML='';if(!rows.length){const li=document.createElement('li');li.innerHTML='<span class="pos">–</span><span class="nm">Zatím nikdo. Buď první!</span><span class="sc"></span>';list.append(li);return}
+  const fill=rows=>{list.innerHTML='';if(!rows.length){const li=document.createElement('li');li.innerHTML='<span class="pos">–</span><span class="nm"></span><span class="sc"></span>';li.children[1].textContent=t('nobody');list.append(li);return}
     rows.forEach((r,i)=>{const li=document.createElement('li');if(r.me)li.className='me';li.innerHTML='<span class="pos"></span><span class="nm"></span><span class="sc"></span>';
       li.children[0].textContent=i+1;li.children[1].textContent=r.nick+(r.sub?' · '+r.sub:'');li.children[2].textContent=r.score;list.append(li)})};
   if(online){
-    note.textContent='Načítám celosvětový žebříček…';list.innerHTML='';
-    try{const rows=await onlineFetch(boardTab==='daily'?'daily-'+day:'classic');fill(rows);note.textContent=boardTab==='daily'?'🌍 Svět · denní výzva '+fmtDay(day)+' (UTC). Počítá se tvůj nejlepší pokus.':'🌍 Svět · nejlepší výsledky v klasice.'}
-    catch(e){note.textContent='Online žebříček je teď nedostupný. Zkus to později.'}
+    note.textContent=t('loading');list.innerHTML='';
+    try{const rows=await onlineFetch(boardTab==='daily'?'daily-'+day:'classic');fill(rows);note.textContent=boardTab==='daily'?t('worldDaily',{d:fmtDay(day)}):t('worldClassic')}
+    catch(e){note.textContent=t('offline')}
     return;
   }
   if(boardTab==='daily'){
     const rows=Object.entries(S.dailyHist).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,10).map(([d,s])=>({nick:S.nick,sub:fmtDay(d),score:s,me:d===day}));
     fill(rows.sort((a,b)=>b.score-a.score));
-    note.textContent='Tvoje denní výzvy (posledních 10 dní). Celosvětový žebříček se zapne, až bude hra nasazená na webu. Do té doby porovnávej přes 📤 Sdílet: trať je dnes pro všechny stejná.';
+    note.textContent=t(PORTAL?'localDailyP':'localDaily');
   }else{
     fill(S.records.slice(0,10).map(r=>({nick:r.nick,sub:fmtDay(r.day||day),score:r.score,me:true})));
-    note.textContent='Tvých 10 nejlepších jízd na tomto zařízení.';
+    note.textContent=t('localClassic');
   }
 }
 
 /* ---------- sdílení ---------- */
 function shareText(){
   const day=todayUTC();
-  const head=mode==='daily'?'HOPSY! ⚡ Denní výzva '+fmtDay(day):mode==='challenge'?'HOPSY! ⚔️ Souboj':'HOPSY! 🏆 Klasika';
+  const head=mode==='daily'?'HOPSY! ⚡ '+t('dailyWord')+' '+fmtDay(day):mode==='challenge'?'HOPSY! ⚔️ '+t('duel'):'HOPSY! 🏆 '+t('classicWord');
   const bar='🟪'.repeat(Math.min(10,Math.ceil(points/40)))||'⬛';
-  return head+'\n'+bar+'\n🏁 '+points+' bodů · ★ '+runStars+' · 😮 '+runNear+'× těsně'+(maxCombo>1?' · kombo ×'+maxCombo:'')+'\nPřekonáš mě?';
+  return head+'\n'+bar+'\n'+t('shareLine',{p:points,s:runStars,n:runNear})+(maxCombo>1?t('shareCombo',{n:maxCombo}):'')+'\n'+t('beatMe');
 }
 async function share(){
   const text=shareText();
   try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(text);toast('📋 Výsledek zkopírován, pošli ho kamarádům!')}catch(e){toast(text.replace(/\n/g,' · '))}
+  try{await navigator.clipboard.writeText(text);toast(t('copiedResult'))}catch(e){toast(text.replace(/\n/g,' · '))}
 }
 function gameBase(){
   try{if(window.top===window&&/^https?:$/.test(location.protocol))return location.origin+location.pathname}catch(e){}
@@ -923,18 +971,18 @@ function decodeChallenge(h){
   try{const p=String(h||'').replace(/^#/,'').toLowerCase().split('-');if(p[0]!=='f1'||p.length<5)return null;
     const seed=parseInt(p[1],36)>>>0,score=parseInt(p[2],36),end=parseInt(p[3],36);
     const bytes=(p[4].match(/[0-9a-f]{2}/g)||[]).map(x=>parseInt(x,16));
-    const nick=(new TextDecoder().decode(new Uint8Array(bytes))).replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,16)||'Kamarád';
+    const nick=(new TextDecoder().decode(new Uint8Array(bytes))).replace(/[<>\u0000-\u001f]/g,'').trim().slice(0,16)||t('friend');
     let acc=0;const flips=p.slice(5).map(x=>acc+=parseInt(x,36));
     if(![seed,score,end].every(Number.isFinite)||flips.some(x=>!Number.isFinite(x))||flips.length>4000||end>2e6)return null;
     return{seed,score:Math.min(score,99999),dist:end,nick,flips};
   }catch(e){return null}
 }
 async function shareChallenge(){
-  if(continued){toast('Po pokračování nejde výzvu poslat. Zkus to bez něj!');return}
+  if(continued){toast(t('noChallenge'));return}
   const url=gameBase()+'#'+encodeChallenge();
-  const text=`⚔️ Vyzývám tě ve hře HOPSY! Dal jsem ${points} bodů. Pojedeš stejnou trať proti mému duchovi. Porazíš mě?`;
+  const text=t('challengeText',{n:points});
   try{if(navigator.share){await navigator.share({title:'HOPSY!',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(text+'\n'+url);toast('📋 Odkaz s výzvou zkopírován, pošli ho kamarádovi!')}catch(e){showModal(null,text+'\n'+url,'Zkopíruj text a pošli ho kamarádovi.')}
+  try{await navigator.clipboard.writeText(text+'\n'+url);toast(t('copiedLink'))}catch(e){showModal(null,text+'\n'+url,t('copyHint'))}
 }
 function makeCard(){
   const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
@@ -950,11 +998,11 @@ function makeCard(){
   // hrdina
   x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(540,905,150,26,0,0,7);x.fill();
   drawHero(x,540,640,7.2,0,0,{id:SKINS[S.skin].id,mood:'whee',look:2,t:0});
-  const label=mode==='daily'?'DENNÍ VÝZVA '+fmtDay(todayUTC()):mode==='challenge'?'SOUBOJ S '+challenge.nick.toUpperCase():'KLASIKA';
+  const label=mode==='daily'?t('cardDaily',{d:fmtDay(todayUTC())}):mode==='challenge'?t('cardDuel',{n:challenge.nick.toUpperCase()}):t('cardClassic');
   x.font='44px '+FUN;const lw=x.measureText(label).width+60;x.fillStyle='#fff';x.lineWidth=8;x.beginPath();rrc(x,540-lw/2,330,lw,70,35);x.fill();x.stroke();x.fillStyle=INK;x.fillText(label,540,382);
   x.font='210px '+FUN;x.lineWidth=30;x.fillStyle=INK;x.fillText(String(points),540,1150);x.strokeText(String(points),540,1135);x.fillStyle='#fff';x.fillText(String(points),540,1135);
-  x.font='46px '+FUN;x.fillStyle=INK;x.fillText('BODŮ  ·  ★ '+runStars+'  ·  '+runObs+' PŘEKÁŽEK',540,1205);
-  const q='PŘEKONÁŠ MĚ?';x.font='60px '+FUN;const qw=x.measureText(q).width+70;x.fillStyle='#ffd400';x.lineWidth=9;x.beginPath();rrc(x,540-qw/2,1235,qw,88,44);x.fill();x.stroke();x.fillStyle=INK;x.fillText(q,540,1300);
+  x.font='46px '+FUN;x.fillStyle=INK;const cs2=t('cardStats',{s:runStars,o:runObs});x.font=Math.min(46,Math.floor(46*980/Math.max(1,x.measureText(cs2).width)))+'px '+FUN;x.fillText(cs2,540,1205);
+  const q=t('cardQ');x.font='60px '+FUN;const qw=x.measureText(q).width+70;x.fillStyle='#ffd400';x.lineWidth=9;x.beginPath();rrc(x,540-qw/2,1235,qw,88,44);x.fill();x.stroke();x.fillStyle=INK;x.fillText(q,540,1300);
   return c;
 }
 let modalBlob=null,modalTextVal='';
@@ -966,7 +1014,7 @@ function showModal(img,text,hint){
 function shareImage(){
   const c=makeCard(),url=c.toDataURL('image/png');modalBlob=null;
   c.toBlob(b=>{modalBlob=b},'image/png');
-  showModal(url,null,'Podrž prst na obrázku a ulož si ho, nebo ho rovnou sdílej do Stories.');
+  showModal(url,null,t('holdHint'));
 }
 async function modalShare(){
   try{
@@ -1003,8 +1051,15 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{boardTab=b.dataset.b
 $('nick').addEventListener('change',e=>{S.nick=e.target.value.replace(/[<>]/g,'').trim().slice(0,16)||S.nick;e.target.value=S.nick;save();renderBoard()});
 $('nick').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 
-challenge=decodeChallenge(location.hash);if(challenge)mode='challenge';
-addEventListener('hashchange',()=>{const c=decodeChallenge(location.hash);if(c){challenge=c;mode='challenge';if(state==='menu'){goPage('home');refreshMenu()}}});
+function setupLang(){
+  for(const id of ['langSel','langSel2']){const sel=$(id);sel.innerHTML='';for(const [code,flag,name] of LANGS){const o=document.createElement('option');o.value=code;o.textContent=flag+' '+name;sel.append(o)}
+    sel.value=LANG;sel.onchange=()=>{LANG=S.lang=sel.value;save();applyLang();refreshMenu();if($('boardPage').classList.contains('active'))renderBoard();tone(520,.05)}}
+  applyLang();
+}
+setupLang();
+challenge=PORTAL?null:decodeChallenge(location.hash);if(challenge)mode='challenge';
+if(PORTAL)$('challengeBtn').hidden=true;
+addEventListener('hashchange',()=>{if(PORTAL)return;const c=decodeChallenge(location.hash);if(c){challenge=c;mode='challenge';if(state==='menu'){goPage('home');refreshMenu()}}});
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 addEventListener('resize',resize);resize();refreshMenu();requestAnimationFrame(frame);
 try{document.fonts&&document.fonts.load('20px "Lilita One"').then(()=>refreshMenu()).catch(()=>{})}catch(e){}
